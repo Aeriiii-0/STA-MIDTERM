@@ -1,1766 +1,503 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>INTE 30073 - MAC Midterm Reviewer (Dark Mode)</title>
-    <style>
-        :root {
-            --bg: #121212;
-            --card-bg: #1e1e1e;
-            --primary: #d32f2f; /* Deep Crimson / PUP Maroon */
-            --primary-hover: #b71c1c;
-            --accent: #ffb300;
-            --text-main: #e0e0e0;
-            --text-muted: #a0a0a0;
-            --border: #333333;
-            --success-bg: #1b4d2e;
-            --success-text: #81c784;
-            --danger-bg: #4c1d1d;
-            --danger-text: #e57373;
-            --input-bg: #2a2a2a;
-        }
-
-        body {
-            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
-            background-color: var(--bg);
-            color: var(--text-main);
-            margin: 0;
-            padding: 20px;
-            display: flex;
-            justify-content: center;
-            min-height: 100vh;
-            box-sizing: border-box;
-        }
-
-        .quiz-container {
-            width: 100%;
-            max-width: 850px;
-            background: var(--card-bg);
-            border-radius: 12px;
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
-            padding: 30px;
-            box-sizing: border-box;
-            border: 1px solid var(--border);
-        }
-
-        header {
-            border-bottom: 2px solid var(--primary);
-            padding-bottom: 15px;
-            margin-bottom: 20px;
-        }
-
-        h1 {
-            color: #ffffff;
-            margin: 0 0 5px 0;
-            font-size: 1.6rem;
-        }
-
-        .subtitle {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-        }
-
-        /* Mode Selection Screen */
-        .setup-card {
-            text-align: center;
-            padding: 20px 0;
-        }
-
-        .filter-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 15px;
-            margin: 25px 0;
-        }
-
-        .btn-filter {
-            background-color: var(--input-bg);
-            border: 1.5px solid var(--border);
-            color: var(--text-main);
-            padding: 16px;
-            border-radius: 8px;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 5px;
-        }
-
-        .btn-filter:hover {
-            border-color: var(--primary);
-            background-color: #333333;
-            transform: translateY(-2px);
-        }
-
-        .btn-filter span {
-            font-size: 0.8rem;
-            color: var(--text-muted);
-            font-weight: normal;
-        }
-
-        /* Stats & Progress */
-        .progress-bar-container {
-            width: 100%;
-            background-color: #2a2a2a;
-            border-radius: 8px;
-            height: 10px;
-            margin: 20px 0;
-            overflow: hidden;
-        }
-
-        .progress-bar {
-            height: 100%;
-            background-color: var(--primary);
-            width: 0%;
-            transition: width 0.3s ease;
-        }
-
-        .stats-panel {
-            display: flex;
-            justify-content: space-between;
-            font-weight: 600;
-            font-size: 0.95rem;
-            margin-bottom: 20px;
-            background: #262626;
-            padding: 12px 18px;
-            border-radius: 6px;
-            border: 1px solid var(--border);
-        }
-
-        /* Question Cards */
-        .card {
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 24px;
-            margin-bottom: 20px;
-            background: #181818;
-        }
-
-        .card-header {
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: var(--accent);
-            font-weight: 700;
-            margin-bottom: 12px;
-        }
-
-        .question-text {
-            font-size: 1.1rem;
-            line-height: 1.6;
-            font-weight: 600;
-            margin-bottom: 20px;
-            color: #ffffff;
-        }
-
-        .options-container {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .btn-option {
-            background-color: var(--input-bg);
-            border: 1.5px solid var(--border);
-            padding: 14px 18px;
-            border-radius: 6px;
-            text-align: left;
-            font-size: 0.98rem;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            color: var(--text-main);
-        }
-
-        .btn-option:hover:not([disabled]) {
-            background-color: #383838;
-            border-color: #555555;
-        }
-
-        .btn-option.selected {
-            border-color: var(--primary);
-            background-color: #2c1a1a;
-        }
-
-        .btn-option.correct {
-            background-color: var(--success-bg) !important;
-            border-color: var(--success-text) !important;
-            color: #ffffff !important;
-            font-weight: bold;
-        }
-
-        .btn-option.incorrect {
-            background-color: var(--danger-bg) !important;
-            border-color: var(--danger-text) !important;
-            color: #ffffff !important;
-        }
-
-        input[type="text"] {
-            width: 100%;
-            padding: 14px;
-            font-size: 1rem;
-            background-color: var(--input-bg);
-            border: 1.5px solid var(--border);
-            color: #ffffff;
-            border-radius: 6px;
-            box-sizing: border-box;
-            margin-bottom: 10px;
-        }
-
-        input[type="text"]:focus {
-            outline: none;
-            border-color: var(--primary);
-        }
-
-        .matching-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
-            align-items: center;
-        }
-
-        select {
-            padding: 12px;
-            font-size: 0.95rem;
-            background-color: var(--input-bg);
-            color: var(--text-main);
-            border-radius: 6px;
-            border: 1.5px solid var(--border);
-            width: 100%;
-        }
-
-        select:focus {
-            outline: none;
-            border-color: var(--primary);
-        }
-
-        .feedback {
-            margin-top: 20px;
-            padding: 15px;
-            border-radius: 6px;
-            font-size: 0.95rem;
-            line-height: 1.5;
-            display: none;
-        }
-
-        .feedback.correct {
-            background-color: var(--success-bg);
-            color: var(--success-text);
-            border: 1px solid var(--success-text);
-            display: block;
-        }
-
-        .feedback.incorrect {
-            background-color: var(--danger-bg);
-            color: var(--danger-text);
-            border: 1px solid var(--danger-text);
-            display: block;
-        }
-
-        .controls {
-            display: flex;
-            justify-content: space-between;
-            margin-top: 20px;
-        }
-
-        .btn-control {
-            background-color: var(--primary);
-            color: white;
-            border: none;
-            padding: 12px 26px;
-            border-radius: 6px;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background 0.2s ease;
-        }
-
-        .btn-control:hover:not([disabled]) {
-            background-color: var(--primary-hover);
-        }
-
-        .btn-control:disabled {
-            background-color: #444444;
-            color: #888888;
-            cursor: not-allowed;
-        }
-
-        .btn-secondary {
-            background-color: #333333;
-            color: var(--text-main);
-        }
-
-        .btn-secondary:hover {
-            background-color: #444444;
-        }
-
-        .summary-card {
-            text-align: center;
-            padding: 20px 0;
-        }
-
-        .score-display {
-            font-size: 3.2rem;
-            font-weight: bold;
-            color: var(--accent);
-            margin: 20px 0;
-        }
-
-        @media (max-width: 600px) {
-            .quiz-container {
-                padding: 15px;
-            }
-            .matching-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Rail Commute Agent</title>
+<style>
+:root{
+  --bg:#F5F1E8;
+  --grid:rgba(110,108,106,.16);
+  --surface:#FFFFFF;
+  --surface-alt:#FAF9F8;
+  --text:#201F1E;
+  --muted:#605E5C;
+  --border:#EDEBE9;
+  --border-strong:#C8C6C4;
+  --brand:#0078D4;
+  --brand-hover:#106EBE;
+  --brand-soft:#DEECF9;
+  --green:#107C10;
+  --bot-bg:#F3F2F1;
+  --blob-1:#B39DDB;
+  --blob-2:#8FD19E;
+  --blob-3:#F5B06B;
+  --glow:#9B7BD4;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#201F1E;
+    --grid:rgba(210,208,206,.05);
+    --surface:#292827;
+    --surface-alt:#323130;
+    --text:#FFFFFF;
+    --muted:#C8C6C4;
+    --border:#3B3A39;
+    --border-strong:#605E5C;
+    --brand:#2B88D8;
+    --brand-hover:#4BA0E1;
+    --brand-soft:#004578;
+    --green:#1A8F1A;
+    --bot-bg:#323130;
+    --blob-1:#5B3F8C;
+    --blob-2:#2E6B3A;
+    --blob-3:#8A5A22;
+    --glow:#9B7BD4;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#201F1E;
+  --grid:rgba(210,208,206,.05);
+  --surface:#292827;
+  --surface-alt:#323130;
+  --text:#FFFFFF;
+  --muted:#C8C6C4;
+  --border:#3B3A39;
+  --border-strong:#605E5C;
+  --brand:#2B88D8;
+  --brand-hover:#4BA0E1;
+  --brand-soft:#004578;
+  --green:#1A8F1A;
+  --bot-bg:#323130;
+  --blob-1:#5B3F8C;
+  --blob-2:#2E6B3A;
+  --blob-3:#8A5A22;
+  --glow:#9B7BD4;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
+  font-size:14px;
+  color:var(--text);
+  background-color:var(--bg);
+  background-image:
+    linear-gradient(var(--grid) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:40px 40px;
+  display:flex;justify-content:center;align-items:center;
+  padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);
+  position:relative;overflow:hidden;
+}
+.blob{position:fixed;border-radius:50%;filter:blur(90px);opacity:.5;pointer-events:none;z-index:0}
+.b1{width:440px;height:360px;background:var(--blob-1);top:-140px;left:-120px}
+.b2{width:380px;height:300px;background:var(--blob-2);bottom:-120px;right:-100px}
+.b3{width:260px;height:220px;background:var(--blob-3);top:45%;right:8%;opacity:.45}
+.app{
+  position:relative;z-index:1;
+  width:100%;max-width:520px;height:100%;max-height:700px;
+  background:var(--surface);
+  border:2px solid var(--glow);
+  border-radius:28px;
+  box-shadow:0 0 18px rgba(155,123,212,.45),0 0 40px rgba(143,209,158,.3),0 0 60px rgba(245,176,107,.2);
+  display:flex;flex-direction:column;overflow:hidden;
+}
+header{
+  padding:14px 20px;
+  font-weight:600;font-size:16px;
+  color:#FFFFFF;
+  background:#8E6BBF;
+}
+#chat{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:8px;background:var(--surface-alt)}
+.msg{max-width:85%;padding:10px 12px;border-radius:16px;line-height:1.5;font-size:14px;white-space:pre-line;overflow-wrap:anywhere}
+.bot{background:var(--bot-bg);color:var(--text);align-self:flex-start;border:1.5px solid var(--glow)}
+.user{background:var(--brand-soft);color:var(--text);align-self:flex-end}
+.route{background:var(--surface);color:var(--text);align-self:flex-start;max-width:95%;border:1.5px solid var(--glow);border-radius:16px}
+.route ol{margin:6px 0 4px 18px}
+.route .step{margin-top:8px}
+form{display:flex;gap:8px;padding:12px 16px;border-top:1px solid var(--border);background:var(--surface)}
+input{flex:1;min-width:0;padding:8px 14px;border:1px solid var(--border-strong);border-radius:999px;font-family:inherit;font-size:14px;outline:none;background:var(--surface);color:var(--text)}
+input::placeholder{color:var(--muted)}
+input:focus{border:2px solid var(--glow);padding:7px 13px}
+button{padding:8px 18px;background:#A8DBB0;color:#1F3B25;border:none;border-radius:999px;cursor:pointer;font-family:inherit;font-size:14px;font-weight:600}
+button:hover{background:#8FCB9A}
+button:active{opacity:.9}
+</style>
 </head>
 <body>
-
-<div class="quiz-container">
-    <header>
-        <h1>INTE 30073: Midterm Reviewer</h1>
-        <div class="subtitle">Systems Administration and Maintenance (Chapters 1 - 8)</div>
-    </header>
-
-    <!-- START / MODE SELECTION SCREEN -->
-    <div id="start-screen" class="setup-card">
-        <h2>Select Question Mode</h2>
-        <p class="subtitle">Choose a specific question type or attempt the full 120-question midterm coverage:</p>
-
-        <div class="filter-grid">
-            <button class="btn-filter" onclick="startQuiz('all')">
-                All Question Types
-                <span>Full Exam • 120 Questions</span>
-            </button>
-            <button class="btn-filter" onclick="startQuiz('mc')">
-                Multiple Choice
-                <span>Concept & Application • 40 Questions</span>
-            </button>
-            <button class="btn-filter" onclick="startQuiz('ident')">
-                Identification
-                <span>Terms & Commands • 30 Questions</span>
-            </button>
-            <button class="btn-filter" onclick="startQuiz('tf')">
-                Modified True or False
-                <span>True/False Verification • 30 Questions</span>
-            </button>
-            <button class="btn-filter" onclick="startQuiz('match')">
-                Matching Type
-                <span>Pairing Concepts • 2 Sets (20 Items)</span>
-            </button>
-        </div>
-    </div>
-
-    <!-- QUIZ SCREEN -->
-    <div id="quiz-screen" style="display: none;">
-        <div class="stats-panel">
-            <span id="question-number">Question 1</span>
-            <span id="score-counter">Score: 0 / 0</span>
-        </div>
-
-        <div class="progress-bar-container">
-            <div class="progress-bar" id="progress-bar"></div>
-        </div>
-
-        <div class="card">
-            <div class="card-header" id="question-type">Multiple Choice</div>
-            <div class="question-text" id="question-text">Loading question...</div>
-            <div id="answer-area"></div>
-            <div id="feedback" class="feedback"></div>
-        </div>
-
-        <div class="controls">
-            <button class="btn-control btn-secondary" onclick="exitToModeSelect()">Menu</button>
-            <button class="btn-control" id="btn-submit" onclick="submitAnswer()">Submit Answer</button>
-            <button class="btn-control" id="btn-next" onclick="nextQuestion()" style="display: none;">Next Question</button>
-        </div>
-    </div>
-
-    <!-- SUMMARY SCREEN -->
-    <div id="summary-screen" style="display: none;">
-        <div class="summary-card">
-            <h2>Mode Completed!</h2>
-            <p>Here is your performance summary for the selected reviewer mode:</p>
-            <div class="score-display" id="final-score">0 / 0</div>
-            <p id="performance-feedback" class="subtitle"></p>
-            <div style="margin-top: 25px; display: flex; gap: 10px; justify-content: center;">
-                <button class="btn-control btn-secondary" onclick="exitToModeSelect()">Back to Menu</button>
-                <button class="btn-control" onclick="restartCurrentQuiz()">Restart Mode</button>
-            </div>
-        </div>
-    </div>
+<div class="blob b1"></div>
+<div class="blob b2"></div>
+<div class="blob b3"></div>
+<div class="app">
+<header>Rail Commute Agent</header>
+<div id="chat"></div>
+<form id="form">
+<input id="input" type="text" autocomplete="off" placeholder="Type your answer" required>
+<button type="submit">Send</button>
+</form>
 </div>
-
 <script>
-const masterQuizData = [
-    // --- TOPIC 1: INTRODUCTION TO SYSTEM ADMINISTRATION (15 Qs) ---
-    {
-        type: "mc",
-        topic: "Topic 1: Introduction",
-        question: "Which pillar of system administration ensures that system capabilities are restorable after an unplanned system failure or security incident?",
-        options: ["Reliability", "Security", "Efficiency", "Recoverability"],
-        answer: 3,
-        explanation: "Recoverability ensures that data and system functionality can be restored after a crash, failure, or security breach."
-    },
-    {
-        type: "ident",
-        topic: "Topic 1: Introduction",
-        question: "What formal document establishes acceptable usage rules, security standards, and administrative guidelines for organizational IT assets?",
-        answer: "policy",
-        altAnswers: ["policies", "it policy", "security policy"],
-        explanation: "Policies are formal rules that govern acceptable use, password complexity, remote access, and general operations."
-    },
-    {
-        type: "tf",
-        topic: "Topic 1: Introduction",
-        question: "MODIFIED TRUE/FALSE: Change Management ensures that configuration changes are performed randomly whenever bugs occur to minimize operational impact.",
-        options: ["True", "False - Controlled Process"],
-        answer: 1,
-        explanation: "Change Management is a controlled, deliberate process involving risk analysis, approvals, testing, and rollback plans—not random execution."
-    },
-    {
-        type: "mc",
-        topic: "Topic 1: Introduction",
-        question: "SITUATIONAL: An enterprise e-commerce platform goes down because a junior sysadmin applied an unverified update during peak hours without approval. Which lifecycle phase was violated?",
-        options: ["Plan", "Deploy", "Maintain / Change Management", "Operate"],
-        answer: 2,
-        explanation: "Change management within maintenance requires risk assessment, testing, and approval before deploying updates into production environments."
-    },
-    {
-        type: "ident",
-        topic: "Topic 1: Introduction",
-        question: "Which core IT infrastructure component provides end-user interfaces such as laptops or desktops that consume network services?",
-        answer: "clients",
-        altAnswers: ["client", "client devices"],
-        explanation: "Clients are end-user devices (laptops, PCs, workstations) that request and consume services provided by servers."
-    },
-    {
-        type: "tf",
-        topic: "Topic 1: Introduction",
-        question: "MODIFIED TRUE/FALSE: Proving system functionality requires only showing that installation commands executed without returning visible syntax errors.",
-        options: ["True", "False - Evidence over Assumption"],
-        answer: 1,
-        explanation: "The professional mindset requires 'evidence over assumption'—validating setups with logs, functional verification, and screenshots."
-    },
-    {
-        type: "mc",
-        topic: "Topic 1: Introduction",
-        question: "Which sysadmin responsibility directly involves creating accounts, defining roles, and enforcing access rules?",
-        options: ["Deployment", "Access Management", "Continuity", "Operations"],
-        answer: 1,
-        explanation: "Access Management encompasses user and group management, role-based controls, and access control matrices."
-    },
-    {
-        type: "ident",
-        topic: "Topic 1: Introduction",
-        question: "What term describes the initial baseline set of configurations (hostnames, IP assignments, default settings) agreed upon prior to system deployment?",
-        answer: "configuration baseline",
-        altAnswers: ["baseline", "baseline configuration"],
-        explanation: "A configuration baseline serves as the standardized blueprint for all servers, clients, and network parameters."
-    },
-    {
-        type: "tf",
-        topic: "Topic 1: Introduction",
-        question: "MODIFIED TRUE/FALSE: Documentation should only be written at the end of a project after all systems are fully operational.",
-        options: ["True", "False - Continuous Process"],
-        answer: 1,
-        explanation: "Documentation must be maintained continuously alongside changes to maintain operational integrity and facilitate handover."
-    },
-    {
-        type: "mc",
-        topic: "Topic 1: Introduction",
-        question: "SITUATIONAL: A company hires a new developer who needs access to database logs. Instead of granting root, the admin gives read access strictly to the log folder. Which responsibility is being executed?",
-        options: ["Continuity", "Least Privilege / Access Control", "Deployment", "Infrastructure Plan"],
-        answer: 1,
-        explanation: "Restricting permissions to only what is required for a job function applies Access Control and the Principle of Least Privilege."
-    },
-    {
-        type: "ident",
-        topic: "Topic 1: Introduction",
-        question: "What discipline balances usability, security protection, maintainability, and operational continuity in managing computing systems?",
-        answer: "systems administration",
-        altAnswers: ["system administration", "sysadmin"],
-        explanation: "Systems Administration is the comprehensive field dedicated to managing and maintaining IT systems and services."
-    },
-    {
-        type: "tf",
-        topic: "Topic 1: Introduction",
-        question: "MODIFIED TRUE/FALSE: Availability means that unauthorized users are restricted from viewing confidential files.",
-        options: ["True", "False - Confidentiality"],
-        answer: 1,
-        explanation: "Restricting unauthorized access to confidential files is Confidentiality. Availability ensures legitimate users can access services when needed."
-    },
-    {
-        type: "mc",
-        topic: "Topic 1: Introduction",
-        question: "Which lifecycle phase involves identifying requirements, security risks, user needs, and baseline configurations before deployment?",
-        options: ["Plan", "Deploy", "Secure", "Operate"],
-        answer: 0,
-        explanation: "The 'Plan' phase sets up requirements, infrastructure design, risk assessment, and configuration baselines."
-    },
-    {
-        type: "ident",
-        topic: "Topic 1: Introduction",
-        question: "What infrastructure component comprises switches, routers, IP schemes, and DNS tools to enable system intercommunication?",
-        answer: "network",
-        altAnswers: ["networking", "network infrastructure"],
-        explanation: "Networking provides the connectivity infrastructure that connects clients, servers, and storage services."
-    },
-    {
-        type: "tf",
-        topic: "Topic 1: Introduction",
-        question: "MODIFIED TRUE/FALSE: Runbooks and step-by-step troubleshooting logs are examples of operational documentation.",
-        options: ["True", "False - Configuration Management"],
-        answer: 0,
-        explanation: "Runbooks and troubleshooting guides are core operational documentation assets used to maintain continuity."
-    },
+const LINES = {
+  "LRT-1": {
+    stations: ["Dr. Santos","Ninoy Aquino","Asia World","MIA","Redemptorist","Baclaran","EDSA","Libertad","Gil Puyat","Vito Cruz","Quirino","Pedro Gil","UN Avenue","Central Terminal","Carriedo","Doroteo Jose","Bambang","Tayuman","Blumentritt","Abad Santos","R. Papa","5th Avenue","Monumento","Balintawak","Roosevelt"],
+    forward: "northbound",
+    backward: "southbound"
+  },
+  "LRT-2": {
+    stations: ["Recto","Legarda","Pureza","V. Mapa","J. Ruiz","Gilmore","Betty Go-Belmonte","Araneta Center-Cubao","Anonas","Katipunan","Santolan-Annapolis","Antipolo"],
+    forward: "eastbound",
+    backward: "westbound"
+  },
+  "MRT-3": {
+    stations: ["North Avenue","Quezon Avenue","GMA Kamuning","Araneta Center-Cubao","Santolan","Ortigas","Shaw Boulevard","Boni","Guadalupe","Buendia","Ayala","Magallanes","Taft Avenue"],
+    forward: "southbound",
+    backward: "northbound"
+  }
+};
 
-    // --- TOPIC 2: OS INSTALLATION AND BOOT PROCESS (15 Qs) ---
-    {
-        type: "mc",
-        topic: "Topic 2: OS Installation & Boot",
-        question: "Which component of an operating system directly manages CPU, memory allocation, storage access, and hardware communication?",
-        answer: 1,
-        options: ["Bootloader", "Kernel", "Shell", "Init / systemd"],
-        explanation: "The Kernel is the core OS layer interacting directly with hardware and system resources."
-    },
-    {
-        type: "ident",
-        topic: "Topic 2: OS Installation & Boot",
-        question: "What modern system firmware standard replaced legacy BIOS and provides native support for GPT partitioning and Secure Boot?",
-        answer: "uefi",
-        altAnswers: ["unified extensible firmware interface"],
-        explanation: "UEFI (Unified Extensible Firmware Interface) replaces legacy BIOS, offering GPT support, graphical interfaces, and enhanced security."
-    },
-    {
-        type: "tf",
-        topic: "Topic 2: OS Installation & Boot",
-        question: "MODIFIED TRUE/FALSE: GRUB is an example of an operating system kernel.",
-        options: ["True", "False - Bootloader"],
-        answer: 1,
-        explanation: "GRUB (Grand Unified Bootloader) is a bootloader responsible for locating and loading the OS kernel into memory."
-    },
-    {
-        type: "mc",
-        topic: "Topic 2: OS Installation & Boot",
-        question: "SITUATIONAL: A Linux server powers on, passes POST, shows the GRUB menu, but freezes right after initializing system drivers. At which boot stage is the failure occurring?",
-        options: ["Firmware Stage", "Bootloader Stage", "Kernel Initialization", "Service Initialization (systemd)"],
-        answer: 2,
-        explanation: "Failure occurring right after GRUB starts hardware driver loading points directly to a Kernel-level initialization issue."
-    },
-    {
-        type: "ident",
-        topic: "Topic 2: OS Installation & Boot",
-        question: "In modern Linux systems, what process (PID 1) is responsible for starting system services and daemons once the kernel loads?",
-        answer: "systemd",
-        altAnswers: ["init", "systemd / init"],
-        explanation: "systemd (or traditional init) runs as PID 1 to spawn background daemons and operational services."
-    },
-    {
-        type: "tf",
-        topic: "Topic 2: OS Installation & Boot",
-        question: "MODIFIED TRUE/FALSE: When troubleshooting a boot failure, a sysadmin's first reaction should always be reinstalling the operating system.",
-        options: ["True", "False - Diagnose Before Reinstalling"],
-        answer: 1,
-        explanation: "The professional golden rule is to 'diagnose before reinstalling' by observing error outputs and analyzing boot stages."
-    },
-    {
-        type: "mc",
-        topic: "Topic 2: OS Installation & Boot",
-        question: "In a VirtualBox lab, which adapter mode provides outbound internet connectivity for OS package downloads via host NAT?",
-        options: ["Host-Only Adapter", "NAT Adapter", "Bridged Adapter", "Internal Network"],
-        answer: 1,
-        explanation: "NAT provides outbound internet access through the host without exposing the VM directly to external networks."
-    },
-    {
-        type: "ident",
-        topic: "Topic 2: OS Installation & Boot",
-        question: "What legacy partition scheme is limited to 2 TB drive sizes and a maximum of 4 primary partitions?",
-        answer: "mbr",
-        altAnswers: ["master boot record"],
-        explanation: "MBR (Master Boot Record) is the legacy partition table structure limited to 2TB and 4 primary partitions."
-    },
-    {
-        type: "tf",
-        topic: "Topic 2: OS Installation & Boot",
-        question: "MODIFIED TRUE/FALSE: BIOS uses GPT by default to manage high-capacity hard drives exceeding 2 TB.",
-        options: ["True", "False - MBR / UEFI uses GPT"],
-        answer: 1,
-        explanation: "BIOS is associated with MBR partition tables. GPT (GUID Partition Table) is supported natively by UEFI."
-    },
-    {
-        type: "mc",
-        topic: "Topic 2: OS Installation & Boot",
-        question: "SITUATIONAL: You want to establish isolated communication between Server VM and Client VM without host network noise. Which VirtualBox network adapter setup is ideal?",
-        options: ["Bridged Only", "Host-Only Adapter", "NAT Only", "Loopback Adapter"],
-        answer: 1,
-        explanation: "Host-Only Adapter creates a private, predictable internal lab network isolated from external LAN interference."
-    },
-    {
-        type: "ident",
-        topic: "Topic 2: OS Installation & Boot",
-        question: "What term refers to the initial hardware check performed by BIOS/UEFI immediately after power is applied?",
-        answer: "post",
-        altAnswers: ["power on self test", "power-on self-test"],
-        explanation: "POST (Power-On Self-Test) diagnostic checks verify CPU, RAM, and hardware health upon powering on."
-    },
-    {
-        type: "tf",
-        topic: "Topic 2: OS Installation & Boot",
-        question: "MODIFIED TRUE/FALSE: Setting hostnames and configuring static network rules occur during the OS installation phase.",
-        options: ["True", "False - Maintenance Phase"],
-        answer: 0,
-        explanation: "Hostname selection, admin account setup, time zone settings, and storage network configuration occur during OS installation."
-    },
-    {
-        type: "mc",
-        topic: "Topic 2: OS Installation & Boot",
-        question: "Which boot component provides an interactive boot menu allowing admins to select alternative kernel versions or boot options?",
-        options: ["POST", "BIOS Firmware", "Bootloader (e.g., GRUB)", "systemd"],
-        answer: 2,
-        explanation: "Bootloaders like GRUB present menu options to select specific kernel parameters or operational kernel versions."
-    },
-    {
-        type: "ident",
-        topic: "Topic 2: OS Installation & Boot",
-        question: "What specific Linux environment file or target specifies the default system startup state (e.g., multi-user.target)?",
-        answer: "target",
-        altAnswers: ["systemd target", "runlevel"],
-        explanation: "systemd targets (like multi-user.target or graphical.target) dictate which group of services start during boot."
-    },
-    {
-        type: "tf",
-        topic: "Topic 2: OS Installation & Boot",
-        question: "MODIFIED TRUE/FALSE: A host machine in virtualization is the virtual server running inside VirtualBox.",
-        options: ["True", "False - Host is Physical / Guest is Virtual"],
-        answer: 1,
-        explanation: "The physical desktop/laptop providing resources is the 'Host'; the virtual machine running inside virtualization software is the 'Guest'."
-    },
-
-    // --- TOPIC 3: USER AND GROUP MANAGEMENT (15 Qs) ---
-    {
-        type: "mc",
-        topic: "Topic 3: User & Group Management",
-        question: "Which security principle states that users and processes should be granted only the minimum permissions necessary to perform their work?",
-        options: ["Defense in Depth", "Principle of Least Privilege", "Separation of Duties", "Default-Allow"],
-        answer: 1,
-        explanation: "Least Privilege dictates granting minimal required rights to reduce exposure to errors or intentional misuse."
-    },
-    {
-        type: "ident",
-        topic: "Topic 3: User & Group Management",
-        question: "What security process confirms 'Who you are' using credentials such as passwords, tokens, or SSH keys?",
-        answer: "authentication",
-        altAnswers: ["authn"],
-        explanation: "Authentication proves an identity (Who are you?), while Authorization decides allowed permissions (What can you do?)."
-    },
-    {
-        type: "tf",
-        topic: "Topic 3: User & Group Management",
-        question: "MODIFIED TRUE/FALSE: Authorization determines whether an identity is allowed to perform a specific action on a resource.",
-        options: ["True", "False - Authentication"],
-        answer: 0,
-        explanation: "Authorization evaluates permissions after identity is authenticated to decide allowed access rights."
-    },
-    {
-        type: "mc",
-        topic: "Topic 3: User & Group Management",
-        question: "In Linux numerical permissions, what octal value represents read (r) and execute (x) permissions without write access?",
-        options: ["6", "5", "7", "4"],
-        answer: 1,
-        explanation: "Read (4) + Execute (1) = 5. (Write is 2)."
-    },
-    {
-        type: "ident",
-        topic: "Topic 3: User & Group Management",
-        question: "What administrative grid or table maps organizational roles against system resources to document read, write, and execute rights?",
-        answer: "access control matrix",
-        altAnswers: ["acm", "matrix"],
-        explanation: "An Access Control Matrix systematically documents rights across user groups and file targets."
-    },
-    {
-        type: "tf",
-        topic: "Topic 3: User & Group Management",
-        question: "MODIFIED TRUE/FALSE: System administrators should perform all daily management tasks directly using the root user account.",
-        options: ["True", "False - Dedicated Named Admin Account"],
-        answer: 1,
-        explanation: "Admins should use named user accounts with privilege escalation (e.g., sudo) rather than logging in directly as root to preserve accountability."
-    },
-    {
-        type: "mc",
-        topic: "Topic 3: User & Group Management",
-        question: "SITUATIONAL: A Linux file has permissions `chmod 750 document.txt`. What privileges does the 'Group' owner have?",
-        options: ["Read, Write, Execute (7)", "Read and Execute (5)", "No Access (0)", "Read and Write (6)"],
-        answer: 1,
-        explanation: "In `750`: Owner = 7 (rwx), Group = 5 (r-x), Others = 0 (---)."
-    },
-    {
-        type: "ident",
-        topic: "Topic 3: User & Group Management",
-        question: "Which Linux concept links user actions to distinct user identities through detailed audit trails and log entries?",
-        answer: "accountability",
-        altAnswers: ["accounting"],
-        explanation: "Accountability ensures that every system action can be traced back to an authenticated individual identity."
-    },
-    {
-        type: "tf",
-        topic: "Topic 3: User & Group Management",
-        question: "MODIFIED TRUE/FALSE: Permission validation is complete as soon as you demonstrate that an authorized user can access a share.",
-        options: ["True", "False - Must Test Denied Access"],
-        answer: 1,
-        explanation: "A security design is not validated until you prove both allowed access for authorized users AND denied access for unauthorized users."
-    },
-    {
-        type: "mc",
-        topic: "Topic 3: User & Group Management",
-        question: "Which Windows NTFS permission level allows reading, writing, modifying, and deleting files, but DOES NOT allow changing permissions or taking ownership?",
-        options: ["Full Control", "Modify", "Write", "Read & Execute"],
-        answer: 1,
-        explanation: "Modify allows editing and deleting files, but changing security ACL permissions requires 'Full Control'."
-    },
-    {
-        type: "ident",
-        topic: "Topic 3: User & Group Management",
-        question: "What Linux command changes the group ownership of a file or directory?",
-        answer: "chgrp",
-        altAnswers: ["chown"],
-        explanation: "`chgrp` modifies group ownership (though `chown owner:group` is also commonly used)."
-    },
-    {
-        type: "tf",
-        topic: "Topic 3: User & Group Management",
-        question: "MODIFIED TRUE/FALSE: Assigning permissions to individual users is more scalable than group-based permission assignment.",
-        options: ["True", "False - Group-based Management"],
-        answer: 1,
-        explanation: "Group-based management is scalable and maintainable; individual permission assignment quickly creates administrative clutter."
-    },
-    {
-        type: "mc",
-        topic: "Topic 3: User & Group Management",
-        question: "SITUATIONAL: You want staff members to enter a folder and list its contents, but prevent them from editing files. What symbolic permissions should be applied to the directory?",
-        options: ["r--", "r-x", "-wx", "rw-"],
-        answer: 1,
-        explanation: "Directory access requires Read (`r`) to list files and Execute (`x`) to enter/traverse the folder."
-    },
-    {
-        type: "ident",
-        topic: "Topic 3: User & Group Management",
-        question: "What term describes permission propagation from parent directories down to subfolders in Windows NTFS?",
-        answer: "inheritance",
-        altAnswers: ["permission inheritance"],
-        explanation: "Inheritance passes parent folder ACL permissions automatically to child folders and files."
-    },
-    {
-        type: "tf",
-        topic: "Topic 3: User & Group Management",
-        question: "MODIFIED TRUE/FALSE: In Linux, symbolic permission notation `rwxr-x---` translates numerically to `750`.",
-        options: ["True", "False - 755"],
-        answer: 0,
-        explanation: "`rwx` (7), `r-x` (5), `---` (0) equals octal `750`."
-    },
-
-    // --- TOPIC 4: FILE SYSTEMS AND STORAGE MANAGEMENT (15 Qs) ---
-    {
-        type: "mc",
-        topic: "Topic 4: File Systems & Storage",
-        question: "Which tool layer in Linux storage pools multiple physical disks together to allow dynamic volume resizing without repartitioning?",
-        options: ["EXT4", "Logical Volume Manager (LVM)", "MBR", "NTFS"],
-        answer: 1,
-        explanation: "LVM abstract storage through Physical Volumes (PV), Volume Groups (VG), and Logical Volumes (LV) for elastic growth."
-    },
-    {
-        type: "ident",
-        topic: "Topic 4: File Systems & Storage",
-        question: "What directory path serves as the attachment location where a file system becomes accessible within Linux?",
-        answer: "mount point",
-        altAnswers: ["mountpoint"],
-        explanation: "A mount point is a directory location (e.g., `/srv/data`) attached to a specific storage file system."
-    },
-    {
-        type: "tf",
-        topic: "Topic 4: File Systems & Storage",
-        question: "MODIFIED TRUE/FALSE: File content refers to metadata attributes such as creation date, file size, owner, and permissions.",
-        options: ["True", "False - Metadata"],
-        answer: 1,
-        explanation: "Metadata holds properties (size, owner, permissions, timestamps), while File Content represents actual data bytes."
-    },
-    {
-        type: "mc",
-        topic: "Topic 4: File Systems & Storage",
-        question: "Which Linux configuration file defines filesystems and storage volumes that must mount automatically during system boot?",
-        options: ["/etc/hosts", "/etc/fstab", "/etc/sysconfig", "/etc/mount.conf"],
-        answer: 1,
-        explanation: "`/etc/fstab` (File System Table) holds persistent mounting rules evaluated during boot."
-    },
-    {
-        type: "ident",
-        topic: "Topic 4: File Systems & Storage",
-        question: "What Linux command displays disk space utilization in human-readable format across all mounted filesystems?",
-        answer: "df -h",
-        altAnswers: ["df"],
-        explanation: "`df -h` shows overall disk free space in readable units (MB, GB)."
-    },
-    {
-        type: "tf",
-        topic: "Topic 4: File Systems & Storage",
-        question: "MODIFIED TRUE/FALSE: The `lsblk` command is used to inspect block storage structures including disks, partitions, and LVM trees.",
-        options: ["True", "False - findmnt"],
-        answer: 0,
-        explanation: "`lsblk` prints information about block devices in a visual tree format."
-    },
-    {
-        type: "mc",
-        topic: "Topic 4: File Systems & Storage",
-        question: "SITUATIONAL: An administrator creates a mount point `/mnt/finance` and executes `mount /dev/sdb1 /mnt/finance`. However, after rebooting, the folder is empty. Why?",
-        options: ["The disk partition was deleted.", "The mount was temporary because it wasn't added to /etc/fstab.", "Permissions reverted to root.", "LVM corrupted the file structure."],
-        answer: 1,
-        explanation: "Manual `mount` commands are temporary; persistent mounts require entries inside `/etc/fstab`."
-    },
-    {
-        type: "ident",
-        topic: "Topic 4: File Systems & Storage",
-        question: "Which network file-sharing protocol suite enables Linux servers to provide cross-platform file shares to Windows clients?",
-        answer: "samba",
-        altAnswers: ["smb", "samba / smb"],
-        explanation: "Samba implements the SMB protocol on Linux to share files seamlessly with Windows clients."
-    },
-    {
-        type: "tf",
-        topic: "Topic 4: File Systems & Storage",
-        question: "MODIFIED TRUE/FALSE: NTFS is the native default journaling file system used for Linux distribution installations.",
-        options: ["True", "False - ext4"],
-        answer: 1,
-        explanation: "EXT4 is standard for Linux servers; NTFS is Microsoft Windows' standard file system."
-    },
-    {
-        type: "mc",
-        topic: "Topic 4: File Systems & Storage",
-        question: "Which sequence correctly represents the storage hierarchy from raw physical hardware to accessible data?",
-        options: [
-            "Disk -> Partition -> File System -> Mount Point -> Files",
-            "File System -> Disk -> Mount Point -> Partition -> Files",
-            "Mount Point -> File System -> Partition -> Disk -> Files",
-            "Disk -> Mount Point -> Partition -> File System -> Files"
-        ],
-        answer: 0,
-        explanation: "Physical Disk -> Partition/Volume -> File System format -> Mount Point -> Usable Files."
-    },
-    {
-        type: "ident",
-        topic: "Topic 4: File Systems & Storage",
-        question: "What persistent identifier command (`blkid`) reveals uniquely assigned alphanumeric strings for disk partitions?",
-        answer: "uuid",
-        altAnswers: ["universally unique identifier"],
-        explanation: "UUIDs provide stable device identification for reliable `/etc/fstab` mount definitions."
-    },
-    {
-        type: "tf",
-        topic: "Topic 4: File Systems & Storage",
-        question: "MODIFIED TRUE/FALSE: Running `mount -a` attempts to mount all file systems listed in `/etc/fstab` without needing a system reboot.",
-        options: ["True", "False - fstab check"],
-        answer: 0,
-        explanation: "`mount -a` tests all configured persistent entries in `/etc/fstab` immediately to verify syntax before rebooting."
-    },
-    {
-        type: "mc",
-        topic: "Topic 4: File Systems & Storage",
-        question: "In LVM terminology, what layer consists of combined physical storage devices grouped into a unified storage pool?",
-        options: ["Physical Volume (PV)", "Volume Group (VG)", "Logical Volume (LV)", "Mount Point"],
-        answer: 1,
-        explanation: "Volume Group (VG) pools capacity from multiple Physical Volumes (PV) together."
-    },
-    {
-        type: "ident",
-        topic: "Topic 4: File Systems & Storage",
-        question: "Which Linux command displays active directory mount hierarchies and tree mounts?",
-        answer: "findmnt",
-        altAnswers: ["mount"],
-        explanation: "`findmnt` provides a clean tree overview of currently mounted file systems."
-    },
-    {
-        type: "tf",
-        topic: "Topic 4: File Systems & Storage",
-        question: "MODIFIED TRUE/FALSE: Sharing a directory via SMB automatically overrides local Linux filesystem permissions.",
-        options: ["True", "False - Both Storage and Service Permissions Apply"],
-        answer: 1,
-        explanation: "Access requires validation at BOTH layers: file-system permissions (Linux/NTFS) and share permissions (SMB/Samba)."
-    },
-
-    // --- TOPIC 5: NETWORKING BASICS AND CONFIGURATION (15 Qs) ---
-    {
-        type: "mc",
-        topic: "Topic 5: Networking Basics",
-        question: "Which network parameter defines the boundary dividing an IP address into its Network Prefix and Host ID?",
-        options: ["Default Gateway", "Subnet Mask", "DNS Server", "MAC Address"],
-        answer: 1,
-        explanation: "Subnet masks (or CIDR prefixes like `/24`) specify which bits represent the network vs host portion."
-    },
-    {
-        type: "ident",
-        topic: "Topic 5: Networking Basics",
-        question: "What service translates human-readable hostnames (e.g., `server01.example.local`) into numeric IP addresses?",
-        answer: "dns",
-        altAnswers: ["domain name system"],
-        explanation: "DNS (Domain Name System) resolves logical domain names into IP addresses."
-    },
-    {
-        type: "tf",
-        topic: "Topic 5: Networking Basics",
-        question: "MODIFIED TRUE/FALSE: A successful ICMP `ping` test guarantees that the web service operating on port 80/443 is working correctly.",
-        options: ["True", "False - Reachable IP does not mean Reachable Service"],
-        answer: 1,
-        explanation: "Ping tests layer-3 host reachability; it does not prove layer-7 applications or ports (80/443) are listening."
-    },
-    {
-        type: "mc",
-        topic: "Topic 5: Networking Basics",
-        question: "SITUATIONAL: An admin attempts SSH remote management (`192.168.56.10`), but gets 'Connection Refused'. Ping works fine. Which diagnostic tool confirms if SSH (port 22) is listening?",
-        options: ["ip addr", "traceroute", "ss -tuln", "nslookup"],
-        answer: 2,
-        explanation: "`ss` or `netstat` lists open sockets and listening ports to check if daemons are active."
-    },
-    {
-        type: "ident",
-        topic: "Topic 5: Networking Basics",
-        question: "What network service dynamically assigns IP addresses, subnet masks, and default gateways to client endpoints?",
-        answer: "dhcp",
-        altAnswers: ["dynamic host configuration protocol"],
-        explanation: "DHCP automates network configuration assignment for client devices."
-    },
-    {
-        type: "tf",
-        topic: "Topic 5: Networking Basics",
-        question: "MODIFIED TRUE/FALSE: Servers providing critical infrastructure services should always rely on dynamic DHCP addressing.",
-        options: ["True", "False - Predictable Static Addressing"],
-        answer: 1,
-        explanation: "Servers require predictable static IP addresses so clients and services can reliably reach them."
-    },
-    {
-        type: "mc",
-        topic: "Topic 5: Networking Basics",
-        question: "What default port number is used for encrypted SSH remote administration?",
-        options: ["TCP 80", "TCP 445", "TCP 22", "TCP 443"],
-        answer: 2,
-        explanation: "SSH operates over TCP port 22 by default."
-    },
-    {
-        type: "ident",
-        topic: "Topic 5: Networking Basics",
-        question: "What term describes the next-hop router address used when traffic must leave the local subnet?",
-        answer: "default gateway",
-        altAnswers: ["gateway"],
-        explanation: "The default gateway forwards traffic destined for addresses outside the local network subnet."
-    },
-    {
-        type: "tf",
-        topic: "Topic 5: Networking Basics",
-        question: "MODIFIED TRUE/FALSE: The CIDR notation `/24` corresponds to a standard subnet mask of `255.255.255.0`.",
-        options: ["True", "False - 255.255.0.0"],
-        answer: 0,
-        explanation: "`/24` utilizes 24 network bits, translating to `255.255.255.0`."
-    },
-    {
-        type: "mc",
-        topic: "Topic 5: Networking Basics",
-        question: "In structured network troubleshooting, what step should immediately follow verifying local interface status (`ip a`)?",
-        options: ["Querying remote DNS", "Pinging local loopback (`127.0.0.1`)", "Checking service daemons", "Editing routing tables"],
-        answer: 1,
-        explanation: "Testing loopback (`127.0.0.1`) validates that local TCP/IP stack software is operating properly."
-    },
-    {
-        type: "ident",
-        topic: "Topic 5: Networking Basics",
-        question: "What network standard protocol operates on TCP port 445 for SMB file-sharing services?",
-        answer: "smb",
-        altAnswers: ["server message block"],
-        explanation: "SMB (Server Message Block) operates over TCP port 445."
-    },
-    {
-        type: "tf",
-        topic: "Topic 5: Networking Basics",
-        question: "MODIFIED TRUE/FALSE: An IP address belongs to an entire computer hardware system rather than individual network interfaces.",
-        options: ["True", "False - IP Belongs to an Interface"],
-        answer: 1,
-        explanation: "IP addresses are assigned to specific network interfaces (e.g., eth0, wlan0); single machines can have multiple interfaces."
-    },
-    {
-        type: "mc",
-        topic: "Topic 5: Networking Basics",
-        question: "SITUATIONAL: Client A (`192.168.1.10/24`) tries to ping Server B (`192.168.2.10/24`). Which network decision point determines how traffic leaves Client A's interface?",
-        options: ["DNS Query", "Loopback Verification", "Routing Table / Default Gateway evaluation", "Service Port inspection"],
-        answer: 2,
-        explanation: "Because targets reside on different subnets, the host uses its routing table to pass packets to the default gateway."
-    },
-    {
-        type: "ident",
-        topic: "Topic 5: Networking Basics",
-        question: "Which Linux utility performs detailed DNS lookup queries to resolve hostnames to IP addresses?",
-        answer: "dig",
-        altAnswers: ["nslookup", "getent hosts"],
-        explanation: "`dig` (or `nslookup`) queries DNS servers to test name resolution."
-    },
-    {
-        type: "tf",
-        topic: "Topic 5: Networking Basics",
-        question: "MODIFIED TRUE/FALSE: Symptom ≠ Cause means that application-level errors may stem from lower network, storage, or permission failures.",
-        options: ["True", "False - Hardware Failure Only"],
-        answer: 0,
-        explanation: "High-level symptoms (e.g., 'share unavailable') are often caused by lower-layer issues (firewall, network routing, permissions)."
-    },
-
-    // --- TOPIC 6: SECURITY ADMINISTRATION (15 Qs) ---
-    {
-        type: "mc",
-        topic: "Topic 6: Security Administration",
-        question: "Which element of the CIA Triad ensures that system data and logs remain accurate, complete, and untampered with?",
-        options: ["Confidentiality", "Integrity", "Availability", "Accounting"],
-        answer: 1,
-        explanation: "Integrity guarantees data accuracy and protects against unauthorized modifications or tampering."
-    },
-    {
-        type: "ident",
-        topic: "Topic 6: Security Administration",
-        question: "In security architecture, what multi-layered approach ensures that if one security safeguard fails, another protective layer prevents compromise?",
-        answer: "defense in depth",
-        altAnswers: ["layered defense"],
-        explanation: "Defense in Depth combines firewalls, patching, access limits, and monitoring so no single failure point compromises security."
-    },
-    {
-        type: "tf",
-        topic: "Topic 6: Security Administration",
-        question: "MODIFIED TRUE/FALSE: Changing the default SSH port from 22 to 2222 is sufficient by itself to fully secure SSH access.",
-        options: ["True", "False - Obscurity is Not Full Security"],
-        answer: 1,
-        explanation: "Changing ports reduces automated scanning noise, but true SSH hardening requires disabling root login, enforcing keys, and using firewalls."
-    },
-    {
-        type: "mc",
-        topic: "Topic 6: Security Administration",
-        question: "Which firewall posture principle is considered safest when configuring server ingress traffic?",
-        options: ["Default-Allow", "Default-Deny", "Allow-All-Internal", "Log-Only"],
-        answer: 1,
-        explanation: "Default-Deny blocks all incoming traffic by default, explicitly permitting only necessary, documented business services."
-    },
-    {
-        type: "ident",
-        topic: "Topic 6: Security Administration",
-        question: "What SSH hardening setting inside `/etc/ssh/sshd_config` disables direct administrative superuser remote logins?",
-        answer: "PermitRootLogin no",
-        altAnswers: ["permitrootlogin", "permitrootlogin no"],
-        explanation: "Setting `PermitRootLogin no` stops direct remote root logins, forcing admins to authenticate via personal accounts."
-    },
-    {
-        type: "tf",
-        topic: "Topic 6: Security Administration",
-        question: "MODIFIED TRUE/FALSE: In the AAA model, Accounting records user actions and events through system audit logs.",
-        options: ["True", "False - Authorization"],
-        answer: 0,
-        explanation: "Accounting logs activities to maintain auditability and tracking."
-    },
-    {
-        type: "mc",
-        topic: "Topic 6: Security Administration",
-        question: "SITUATIONAL: A company hosts a secure web server. You need to configure the firewall. What rule exemplifies a valid, documented rule?",
-        options: ["Allow all inbound TCP traffic.", "Allow inbound TCP port 443 for HTTPS web traffic.", "Disable firewall on internal interfaces.", "Allow remote root login across ports 1-1024."],
-        answer: 1,
-        explanation: "Rules must grant minimum necessary access with clear business justification (e.g., port 443 for HTTPS)."
-    },
-    {
-        type: "ident",
-        topic: "Topic 6: Security Administration",
-        question: "What term describes system hardening, removing unnecessary software, disabling unneeded services, and closing unused ports?",
-        answer: "os hardening",
-        altAnswers: ["hardening", "system hardening"],
-        explanation: "Hardening reduces system attack surfaces by disabling unnecessary services, patching vulnerabilities, and locking down permissions."
-    },
-    {
-        type: "tf",
-        topic: "Topic 6: Security Administration",
-        question: "MODIFIED TRUE/FALSE: Demonstrating that a firewall application window is open proves that firewall filtering rules are working.",
-        options: ["True", "False - Must Verify Active Rules and Traffic"],
-        answer: 1,
-        explanation: "Visual app status isn't evidence; admins must verify active rule dumps (`ufw status verbose` or `iptables`) and test traffic filtering."
-    },
-    {
-        type: "mc",
-        topic: "Topic 6: Security Administration",
-        question: "Which SSH authentication mechanism is more secure than plain passwords and recommended for remote server administration?",
-        options: ["PAP Authentication", "SSH Public/Private Key Pairs", "CHAP Protocol", "TELNET Tokens"],
-        answer: 1,
-        explanation: "SSH Key Pairs provide cryptographic, brute-force-resistant authentication."
-    },
-    {
-        type: "ident",
-        topic: "Topic 6: Security Administration",
-        question: "What security element represents a weakness in system software or configuration that can be exploited by threats?",
-        answer: "vulnerability",
-        altAnswers: ["vulnerabilities"],
-        explanation: "A vulnerability is a systemic flaw or weakness open to exploitation."
-    },
-    {
-        type: "tf",
-        topic: "Topic 6: Security Administration",
-        question: "MODIFIED TRUE/FALSE: Security administration is a single, one-time task completed immediately after OS setup.",
-        options: ["True", "False - Continuous Process"],
-        answer: 1,
-        explanation: "Security is a continuous cycle: define, harden, verify, monitor, update, and document."
-    },
-    {
-        type: "mc",
-        topic: "Topic 6: Security Administration",
-        question: "Which phase of the Security Administration Cycle involves verifying both allowed access and denied access after applying rules?",
-        options: ["Define", "Harden", "Verify", "Document"],
-        answer: 2,
-        explanation: "The 'Verify' stage tests firewall, account, and service restrictions to validate security enforcement."
-    },
-    {
-        type: "ident",
-        topic: "Topic 6: Security Administration",
-        question: "In security risk vocabulary, what term represents any potential event or source of harm that could exploit system weaknesses?",
-        answer: "threat",
-        altAnswers: ["threats"],
-        explanation: "A Threat is any entity, event, or source capable of exploiting a vulnerability to cause impact."
-    },
-    {
-        type: "tf",
-        topic: "Topic 6: Security Administration",
-        question: "MODIFIED TRUE/FALSE: Disabling unneeded background daemons reduces the system attack surface.",
-        options: ["True", "False - Increases Vulnerability"],
-        answer: 0,
-        explanation: "Turning off unused background services closes exposure vectors and reduces the overall attack surface."
-    },
-
-    // --- TOPIC 7: AUTOMATION AND SCRIPTING (15 Qs) ---
-    {
-        type: "mc",
-        topic: "Topic 7: Automation & Scripting",
-        question: "Why do systems administrators use scripts and automated scheduling tools for routine operational tasks?",
-        options: ["To eliminate the need for backup systems", "To reduce manual errors, save time, and create audit logs", "To bypass security permission checks", "To run commands without requiring user accounts"],
-        answer: 1,
-        explanation: "Automation ensures consistency, minimizes manual mistakes, accelerates execution, and yields verifiable audit logs."
-    },
-    {
-        type: "ident",
-        topic: "Topic 7: Automation & Scripting",
-        question: "What object-oriented command-line shell and scripting environment is natively used for Windows system administration?",
-        answer: "powershell",
-        altAnswers: ["windows powershell"],
-        explanation: "PowerShell is Microsoft's object-oriented shell environment using cmdlets (e.g., `Get-Service`)."
-    },
-    {
-        type: "tf",
-        topic: "Topic 7: Automation & Scripting",
-        question: "MODIFIED TRUE/FALSE: Automated scripts are inherently safe as long as they run under full root or Administrator privileges.",
-        options: ["True", "False - Apply Least Privilege"],
-        answer: 1,
-        explanation: "Running scripts as root/admin increases risk; scripts should always execute under the least privileges needed."
-    },
-    {
-        type: "mc",
-        topic: "Topic 7: Automation & Scripting",
-        question: "SITUATIONAL: A sysadmin schedules a automated cleanup script. However, it mistakenly wiped a production directory because paths were relative. Which automation safety rule was violated?",
-        options: ["Always run as root", "Use explicit absolute paths and test manually first", "Disable logging", "Use dynamic variables only"],
-        answer: 1,
-        explanation: "Scripts must use explicit absolute paths (e.g., `/var/log/app/`) and be tested manually to prevent unintended execution behavior."
-    },
-    {
-        type: "ident",
-        topic: "Topic 7: Automation & Scripting",
-        question: "What time-based job scheduling daemon is standard in Unix/Linux operating systems for automated command execution?",
-        answer: "cron",
-        altAnswers: ["crontab"],
-        explanation: "`cron` (configured via `crontab`) manages scheduled background tasks on Linux systems."
-    },
-    {
-        type: "tf",
-        topic: "Topic 7: Automation & Scripting",
-        question: "MODIFIED TRUE/FALSE: PowerShell uses cmdlets like Get-Process and Get-Service to interact with objects.",
-        options: ["True", "False - Bash Commands"],
-        answer: 0,
-        explanation: "PowerShell utilizes structured `Verb-Noun` cmdlets operating on objects."
-    },
-    {
-        type: "mc",
-        topic: "Topic 7: Automation & Scripting",
-        question: "What essential element must be included inside scripts to capture execution outputs, timestamps, and failure error messages?",
-        options: ["Graphical UI", "Logging Mechanisms", "Interactive Prompts", "Hardcoded Passwords"],
-        answer: 1,
-        explanation: "Logging outputs timestamped execution history and error traces essential for auditing."
-    },
-    {
-        type: "ident",
-        topic: "Topic 7: Automation & Scripting",
-        question: "What task automation scheduling utility built into Microsoft Windows enables administrators to run commands based on triggers or time schedules?",
-        answer: "task scheduler",
-        altAnswers: ["windows task scheduler", "schtasks"],
-        explanation: "Task Scheduler handles scheduled administrative automation in Windows environments."
-    },
-    {
-        type: "tf",
-        topic: "Topic 7: Automation & Scripting",
-        question: "MODIFIED TRUE/FALSE: An administrator should schedule a script to run automatically before ever executing it manually.",
-        options: ["True", "False - Test Manually First"],
-        answer: 1,
-        explanation: "Scripts MUST be executed and validated manually first to catch errors before being placed on automated schedules."
-    },
-    {
-        type: "mc",
-        topic: "Topic 7: Automation & Scripting",
-        question: "Which step in the Automation Life Cycle follows writing the script syntax and preceding automated scheduling?",
-        options: ["Identify", "Schedule", "Test", "Log"],
-        answer: 2,
-        explanation: "Lifecycle: Identify -> Script -> Test -> Schedule -> Log."
-    },
-    {
-        type: "ident",
-        topic: "Topic 7: Automation & Scripting",
-        question: "In Bash scripting, what scripting structure allows repeating operations across files, users, or system resources?",
-        answer: "loop",
-        altAnswers: ["loops", "for loop", "while loop"],
-        explanation: "Loops (`for`, `while`) iterate repetitive actions across data sets or targets."
-    },
-    {
-        type: "tf",
-        topic: "Topic 7: Automation & Scripting",
-        question: "MODIFIED TRUE/FALSE: Bash is the primary command interpreter and scripting environment for Windows enterprise automation.",
-        options: ["True", "False - PowerShell for Windows / Bash for Linux"],
-        answer: 1,
-        explanation: "Bash is standard for Linux/Unix environments; PowerShell is tailored for Windows."
-    },
-    {
-        type: "mc",
-        topic: "Topic 7: Automation & Scripting",
-        question: "Which script component stores configurable values such as dates, backup directories, and system paths?",
-        options: ["Variables", "Loops", "Functions", "Triggers"],
-        answer: 0,
-        explanation: "Variables hold dynamic parameters (e.g., `$BACKUP_DIR`, `DATE`), enabling flexible script maintenance."
-    },
-    {
-        type: "ident",
-        topic: "Topic 7: Automation & Scripting",
-        question: "What command-line tool in Windows allows creating and managing scheduled tasks via script commands?",
-        answer: "schtasks",
-        altAnswers: ["schtasks.exe"],
-        explanation: "`schtasks` provides CLI access to Windows Task Scheduler."
-    },
-    {
-        type: "tf",
-        topic: "Topic 7: Automation & Scripting",
-        question: "MODIFIED TRUE/FALSE: Silent script execution that suppresses and discards error messages is considered best practice.",
-        options: ["True", "False - Error Handling and Logging Required"],
-        answer: 1,
-        explanation: "Hiding errors makes troubleshooting impossible; scripts must trap and log errors to provide auditable evidence."
-    },
-
-    // --- TOPIC 8: BACKUP, RECOVERY, AND DISASTER PLANNING (15 Qs) ---
-    {
-        type: "mc",
-        topic: "Topic 8: Backup & Recovery",
-        question: "Which backup type copies ALL selected files and folders, providing the fastest restore process but taking the most storage space?",
-        options: ["Incremental Backup", "Differential Backup", "Full Backup", "Synthetic Backup"],
-        answer: 2,
-        explanation: "A Full Backup copies all target data; restoration requires only this single baseline archive."
-    },
-    {
-        type: "ident",
-        topic: "Topic 8: Backup & Recovery",
-        question: "What disaster recovery metric defines the maximum acceptable amount of data loss measured in time (e.g., 4 hours of transactions)?",
-        answer: "rpo",
-        altAnswers: ["recovery point objective"],
-        explanation: "RPO (Recovery Point Objective) dictates acceptable data loss measured back in time."
-    },
-    {
-        type: "tf",
-        topic: "Topic 8: Backup & Recovery",
-        question: "MODIFIED TRUE/FALSE: RTO (Recovery Time Objective) measures the maximum acceptable service downtime.",
-        options: ["True", "False - Measured in Data Loss"],
-        answer: 0,
-        explanation: "RTO defines acceptable downtime duration before normal operations must be restored."
-    },
-    {
-        type: "mc",
-        topic: "Topic 8: Backup & Recovery",
-        question: "According to the industry standard 3-2-1 Backup Rule, how many separate storage media types and offsite copies should be maintained?",
-        options: [
-            "3 total copies, 2 different media types, 1 copy offsite",
-            "3 offsite copies, 2 local copies, 1 backup media",
-            "3 full backups, 2 incremental backups, 1 cloud target",
-            "3 media types, 2 offsite locations, 1 local mirror"
-        ],
-        answer: 0,
-        explanation: "3-2-1 Rule: Keep 3 copies of important data, across 2 different media types, with 1 stored offsite."
-    },
-    {
-        type: "ident",
-        topic: "Topic 8: Backup & Recovery",
-        question: "Which backup type copies only data changed since the last FULL backup, growing larger each day until the next full run?",
-        answer: "differential backup",
-        altAnswers: ["differential"],
-        explanation: "Differential backups copy all changes occurring since the last full baseline."
-    },
-    {
-        type: "tf",
-        topic: "Topic 8: Backup & Recovery",
-        question: "MODIFIED TRUE/FALSE: Restoring an incremental backup sequence requires only the latest incremental backup file.",
-        options: ["True", "False - Requires Full Backup plus ALL Subsequent Incrementals"],
-        answer: 1,
-        explanation: "Restoring an incremental backup chain requires the initial Full backup PLUS every sequential incremental archive up to the recovery point."
-    },
-    {
-        type: "mc",
-        topic: "Topic 8: Backup & Recovery",
-        question: "SITUATIONAL: A enterprise server's disk fails. You locate backup `.tar.gz` files on a secondary disk. What critical verification step must occur before declaring data safe?",
-        options: ["Compress the file again", "Perform a restore test to a separate sandbox location and check file integrity", "Delete original source folders", "Update the system firewall"],
-        answer: 1,
-        explanation: "A backup is unproven until a restore test verifies data readability and functional integrity."
-    },
-    {
-        type: "ident",
-        topic: "Topic 8: Backup & Recovery",
-        question: "What backup category captures only files modified since the LAST BACKUP (whether full or incremental)?",
-        answer: "incremental backup",
-        altAnswers: ["incremental"],
-        explanation: "Incremental backups copy only changes made since the most recent backup event."
-    },
-    {
-        type: "tf",
-        topic: "Topic 8: Backup & Recovery",
-        question: "MODIFIED TRUE/FALSE: A backup file existing on a storage drive guarantees that system data is fully recoverable.",
-        options: ["True", "False - Restore Testing Required"],
-        answer: 1,
-        explanation: "Having a file doesn't guarantee recovery—backups can suffer corruption or incomplete writes without restore testing."
-    },
-    {
-        type: "mc",
-        topic: "Topic 8: Backup & Recovery",
-        question: "Which incident response stage immediately follows 'Detect' during a server failure event?",
-        options: ["Assess", "Restore", "Verify", "Improve"],
-        answer: 0,
-        explanation: "Incident Lifecycle: 1. Detect -> 2. Assess scope/impact -> 3. Restore -> 4. Verify -> 5. Improve."
-    },
-    {
-        type: "ident",
-        topic: "Topic 8: Backup & Recovery",
-        question: "What term describes the scheduled period during which backup data is preserved before being overwritten or pruned?",
-        answer: "retention period",
-        altAnswers: ["retention", "backup retention"],
-        explanation: "Retention policies define how long backup snapshots are kept before rotation or expiration."
-    },
-    {
-        type: "tf",
-        topic: "Topic 8: Backup & Recovery",
-        question: "MODIFIED TRUE/FALSE: Shorter RPO requirements generally require more frequent backup operations.",
-        options: ["True", "False - Less Frequent"],
-        answer: 0,
-        explanation: "Near-zero RPO requires near-continuous backups or real-time replication to prevent data loss."
-    },
-    {
-        type: "mc",
-        topic: "Topic 8: Backup & Recovery",
-        question: "Where should test restores be performed to prevent accidental overwrites of operational production systems?",
-        options: ["Directly inside production root", "To a separate, isolated test location", "To external public network shares", "Inside temporary system swap memory"],
-        answer: 1,
-        explanation: "Always test restores in an isolated sandbox or separate directory target to protect production setups."
-    },
-    {
-        type: "ident",
-        topic: "Topic 8: Backup & Recovery",
-        question: "What operational document details step-by-step procedures, emergency contacts, RPO/RTO targets, and recovery roles for business continuity?",
-        answer: "disaster recovery plan",
-        altAnswers: ["drp", "disaster recovery planning"],
-        explanation: "A Disaster Recovery Plan outlines steps, targets, roles, and procedures for recovering operations after critical failure."
-    },
-    {
-        type: "tf",
-        topic: "Topic 8: Backup & Recovery",
-        question: "MODIFIED TRUE/FALSE: Differential backups take longer to restore than a multi-step incremental backup chain.",
-        options: ["True", "False - Differential Restores Faster than Long Incremental Chains"],
-        answer: 1,
-        explanation: "Differential restores require only two components (Full + latest Differential), making them faster to restore than long chains of incrementals."
-    },
-
-    // --- MATCHING TYPES & INTEGRATED COMPREHENSION (30 Qs) ---
-    {
-        type: "match",
-        topic: "Matching Set 1: Sysadmin Commands",
-        question: "Match the command utility to its primary operational administrative purpose:",
-        pairs: [
-            { item: "ip addr", target: "Displays network interfaces and assigned IP addresses" },
-            { item: "lsblk", target: "Lists block device hierarchies and mount targets" },
-            { item: "df -h", target: "Displays filesystem space utilization in human format" },
-            { item: "ss -tuln", target: "Displays listening network sockets and active ports" },
-            { item: "findmnt", target: "Displays the active directory mount tree structure" }
-        ]
-    },
-    {
-        type: "match",
-        topic: "Matching Set 2: Ports & Protocols",
-        question: "Match standard network protocols to their default TCP listening port:",
-        pairs: [
-            { item: "SSH", target: "TCP Port 22" },
-            { item: "HTTP", target: "TCP Port 80" },
-            { item: "HTTPS", target: "TCP Port 443" },
-            { item: "SMB", target: "TCP Port 445" },
-            { item: "DNS", target: "UDP/TCP Port 53" }
-        ]
-    },
-    {
-        type: "match",
-        topic: "Matching Set 3: Backup & Recovery Metrics",
-        question: "Match each disaster recovery concept to its correct operational definition:",
-        pairs: [
-            { item: "Full Backup", target: "Copies all selected files; simplest single-step restore" },
-            { item: "Incremental Backup", target: "Copies changes made strictly since the last backup event" },
-            { item: "Differential Backup", target: "Copies all changes accumulated since last Full baseline" },
-            { item: "RPO", target: "Maximum acceptable data loss measured in time" },
-            { item: "RTO", target: "Maximum acceptable service downtime duration" }
-        ]
-    },
-    {
-        type: "match",
-        topic: "Matching Set 4: Storage Stack Components",
-        question: "Match each Linux storage stack layer to its operational role:",
-        pairs: [
-            { item: "Physical Volume (PV)", target: "Raw disk device initialized for LVM abstraction" },
-            { item: "Volume Group (VG)", target: "Unified pool of combined physical storage space" },
-            { item: "Logical Volume (LV)", target: "Allocated logical storage partition formatted with FS" },
-            { item: "Mount Point", target: "Directory path attaching filesystem to the OS tree" },
-            { item: "/etc/fstab", target: "Configuration defining automatic persistent boot mounts" }
-        ]
-    },
-    {
-        type: "mc",
-        topic: "Integrated Scenarios",
-        question: "SITUATIONAL: An admin creates a automated backup script running as root via crontab. The script writes backups to `/var/backups`, but sets directory permissions to `777`. What issue exists?",
-        options: [
-            "Script automation failure",
-            "Security risk: backup files are world-readable/writable (Confidentiality breach)",
-            "Storage failure: Linux cannot format 777 folders",
-            "Network failure: crontab requires static IP"
-        ],
-        answer: 1,
-        explanation: "Setting `777` permissions exposes backup archives containing sensitive system data to any local user, violating Confidentiality."
-    },
-    {
-        type: "ident",
-        topic: "Integrated Scenarios",
-        question: "In Project P-1, what operational asset records hostnames, IP address allocations, storage paths, user roles, and service parameters?",
-        answer: "configuration baseline",
-        altAnswers: ["baseline", "project documentation"],
-        explanation: "The configuration baseline serves as the master documentation reference across network and storage designs."
-    },
-    {
-        type: "tf",
-        topic: "Integrated Scenarios",
-        question: "MODIFIED TRUE/FALSE: Changing a firewall rule to allow a service should occur before identifying business justification or checking service port availability.",
-        options: ["True", "False - Identify Purpose and Verify First"],
-        answer: 1,
-        explanation: "Rules must follow documented purpose and verification; modifying firewalls blindly creates unneeded attack surfaces."
-    },
-    {
-        type: "mc",
-        topic: "Integrated Scenarios",
-        question: "SITUATIONAL: Users report 'Samba shared drive unavailable'. Ping to the server IP succeeds. SSH connects fine. What layer should the sysadmin inspect next?",
-        options: ["Physical network hardware", "Samba service daemon state and TCP port 445 listening status", "BIOS boot settings", "IP default gateway address"],
-        answer: 1,
-        explanation: "Since IP reachability (Layer 3) and SSH work, narrow focus down to the specific application service state and Samba port (445)."
-    },
-    {
-        type: "ident",
-        topic: "Integrated Scenarios",
-        question: "What VirtualBox networking mode isolates VMs into an internal network communicate-able only among guest VMs without host access?",
-        answer: "internal network",
-        altAnswers: ["internal"],
-        explanation: "'Internal Network' mode restricts guest traffic exclusively to virtual machines attached to the same virtual network name."
-    },
-    {
-        type: "tf",
-        topic: "Integrated Scenarios",
-        question: "MODIFIED TRUE/FALSE: Modern Linux user permissions `chmod 640 logfile.log` gives the file owner read/write, group read-only, and others no access.",
-        options: ["True", "False - 644"],
-        answer: 0,
-        explanation: "Owner = 6 (`rw-`), Group = 4 (`r--`), Others = 0 (`---`)."
-    },
-    {
-        type: "mc",
-        topic: "Integrated Scenarios",
-        question: "SITUATIONAL: A company requires that no more than 1 hour of transaction logs can be lost in a system crash, and recovery must happen within 30 minutes. What are the metrics?",
-        options: [
-            "RPO = 1 hour, RTO = 30 minutes",
-            "RTO = 1 hour, RPO = 30 minutes",
-            "Retention = 1 hour, Cycle = 30 minutes",
-            "RPO = 30 minutes, Downtime = 1 hour"
-        ],
-        answer: 0,
-        explanation: "Acceptable data loss = RPO (1 hour); Acceptable downtime duration = RTO (30 minutes)."
-    },
-    {
-        type: "ident",
-        topic: "Integrated Scenarios",
-        question: "What core administration mindset prioritizes commands, log files, access tests, and screenshots over assuming system health?",
-        answer: "evidence over assumption",
-        altAnswers: ["evidence"],
-        explanation: "The professional sysadmin motto is 'evidence over assumption'—always verify functionality with explicit output proof."
-    },
-    {
-        type: "tf",
-        topic: "Integrated Scenarios",
-        question: "MODIFIED TRUE/FALSE: Disabling direct SSH root login forces system administrators to log in using named personal accounts, supporting accountability.",
-        options: ["True", "False - Reduces Security"],
-        answer: 0,
-        explanation: "Logging in via named accounts creates individual audit logs in system journals prior to escalating privileges via `sudo`."
-    },
-    {
-        type: "mc",
-        topic: "Integrated Scenarios",
-        question: "Which complete chain reflects the correct troubleshooting flow when isolating infrastructure failures?",
-        options: [
-            "Interface -> IP Address -> Local Reachability -> Route -> DNS -> Service/Port",
-            "Service/Port -> DNS -> Route -> Local Reachability -> Interface -> IP Address",
-            "DNS -> Interface -> Service/Port -> IP Address -> Route -> Local Reachability",
-            "Route -> Local Reachability -> Interface -> DNS -> Service/Port -> IP Address"
-        ],
-        answer: 0,
-        explanation: "Troubleshoot bottom-up from network fundamentals: Interface -> IP -> Ping -> Gateway/Route -> DNS -> Service/Port."
-    }
+const TRANSFERS = [
+  { a: ["LRT-2","Araneta Center-Cubao"], b: ["MRT-3","Araneta Center-Cubao"], note: "Walk through the connecting passage between LRT-2 and MRT-3 at Cubao." },
+  { a: ["MRT-3","Taft Avenue"], b: ["LRT-1","EDSA"], note: "Walk across Taft Avenue to the LRT-1 EDSA station and follow the signs." },
+  { a: ["LRT-2","Recto"], b: ["LRT-1","Doroteo Jose"], note: "Walk from Recto station to the LRT-1 Doroteo Jose station along Recto Avenue." },
+  { a: ["LRT-2","Santolan-Annapolis"], b: ["MRT-3","Santolan"], note: "Walk between Santolan-Annapolis (LRT-2) and Santolan (MRT-3) and follow the signs." }
 ];
 
-let activeQuizData = [];
-let currentQuestionIdx = 0;
-let score = 0;
-let selectedMode = 'all';
+const TRANSFER_COST = 6;
 
-function startQuiz(mode) {
-    selectedMode = mode;
-    if (mode === 'all') {
-        activeQuizData = [...masterQuizData];
+const LANDMARKS = {
+  "ayala triangle": { name: "Ayala Triangle", line: "MRT-3", station: "Ayala", walk: "Exit at Ayala station and walk about 5 minutes to Ayala Triangle Gardens." }
+};
+
+const PLACES = {
+  "pitx": { name: "PITX", modes: ["Train", "Jeepney", "Bus", "UV Express", "Tricycle", "Grab or taxi", "Walking"] }
+};
+
+const RAIL_MODES = ["Train", "Jeepney", "Bus", "Tricycle", "Grab or taxi", "Walking"];
+
+const chat = document.getElementById("chat");
+const form = document.getElementById("form");
+const input = document.getElementById("input");
+
+let state = "ask_origin";
+let origin = null;
+let chosenMode = null;
+
+function addMsg(text, cls) {
+  const div = document.createElement("div");
+  div.className = "msg " + cls;
+  if (cls === "route") {
+    div.innerHTML = text;
+  } else {
+    div.textContent = text;
+  }
+  chat.appendChild(div);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function norm(s) {
+  return s.trim().toLowerCase().replace(/\s+/g, " ");
+}
+
+function esc(s) {
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+
+function findStation(query) {
+  const q = norm(query);
+  if (!q) return null;
+  let partial = null;
+  for (const line of Object.keys(LINES)) {
+    for (const s of LINES[line].stations) {
+      const n = norm(s);
+      if (n === q) return { line, station: s };
+      if (!partial && (n.includes(q) || q.includes(n))) partial = { line, station: s };
+    }
+  }
+  return partial;
+}
+
+function findPlace(query) {
+  const q = norm(query);
+  for (const k of Object.keys(PLACES)) {
+    if (q === k || q.includes(k)) return PLACES[k];
+  }
+  return null;
+}
+
+function findLandmark(query) {
+  const q = norm(query);
+  for (const k of Object.keys(LANDMARKS)) {
+    if (q === k || q.includes(k)) return LANDMARKS[k];
+  }
+  return null;
+}
+
+function matchMode(query, modes) {
+  const q = norm(query);
+  if (["lrt","mrt","train","rail","lrt-1","lrt-2","mrt-3"].includes(q)) {
+    return modes.find(m => m === "Train") || null;
+  }
+  return modes.find(m => {
+    const n = norm(m);
+    return n === q || n.includes(q) || (q.length >= 3 && q.includes(n));
+  }) || null;
+}
+
+function key(line, station) {
+  return line + "|" + station;
+}
+
+function buildGraph() {
+  const graph = {};
+  function add(k, edge) {
+    if (!graph[k]) graph[k] = [];
+    graph[k].push(edge);
+  }
+  for (const line of Object.keys(LINES)) {
+    const list = LINES[line].stations;
+    for (let i = 0; i < list.length; i++) {
+      const here = key(line, list[i]);
+      if (i + 1 < list.length) {
+        const next = key(line, list[i + 1]);
+        add(here, { to: next, cost: 1, kind: "ride", line, from: list[i], stop: list[i + 1], forward: true });
+        add(next, { to: here, cost: 1, kind: "ride", line, from: list[i + 1], stop: list[i], forward: false });
+      }
+    }
+  }
+  for (const t of TRANSFERS) {
+    const ka = key(t.a[0], t.a[1]);
+    const kb = key(t.b[0], t.b[1]);
+    add(ka, { to: kb, cost: TRANSFER_COST, kind: "transfer", from: t.a[1], toLine: t.b[0], toStation: t.b[1], note: t.note });
+    add(kb, { to: ka, cost: TRANSFER_COST, kind: "transfer", from: t.b[1], toLine: t.a[0], toStation: t.a[1], note: t.note });
+  }
+  return graph;
+}
+
+function shortestPath(startKey, endKey) {
+  const graph = buildGraph();
+  const nodes = new Set(Object.keys(graph));
+  nodes.add(startKey);
+  nodes.add(endKey);
+  const dist = {};
+  const prev = {};
+  const done = {};
+  for (const k of nodes) dist[k] = Infinity;
+  dist[startKey] = 0;
+
+  while (true) {
+    let best = null;
+    for (const k of nodes) {
+      if (!done[k] && dist[k] < Infinity && (best === null || dist[k] < dist[best])) best = k;
+    }
+    if (best === null || best === endKey) break;
+    done[best] = true;
+    for (const edge of (graph[best] || [])) {
+      const nd = dist[best] + edge.cost;
+      if (nd < dist[edge.to]) {
+        dist[edge.to] = nd;
+        prev[edge.to] = { from: best, edge };
+      }
+    }
+  }
+
+  if (dist[endKey] === Infinity) return null;
+
+  const edges = [];
+  let cur = endKey;
+  while (cur !== startKey) {
+    const p = prev[cur];
+    edges.unshift(p.edge);
+    cur = p.from;
+  }
+  return edges;
+}
+
+function railSteps(fromStation, fromLine, toStation, toLine) {
+  const edges = shortestPath(key(fromLine, fromStation), key(toLine, toStation));
+  if (!edges) return null;
+  const steps = [];
+  for (const e of edges) {
+    if (e.kind === "transfer") {
+      steps.push({ title: `Transfer at ${e.from}.`, details: [e.note, `Then board ${e.toLine} at ${e.toStation}.`], stations: [] });
+      continue;
+    }
+    const dirLabel = e.forward ? LINES[e.line].forward : LINES[e.line].backward;
+    const last = steps[steps.length - 1];
+    if (last && last.line === e.line && last.dirLabel === dirLabel && last.to === e.from) {
+      last.stations.push(e.stop);
+      last.to = e.stop;
+      last.stops += 1;
+      last.details = [`Ride ${last.stops} stop(s) to ${last.to}.`];
     } else {
-        activeQuizData = masterQuizData.filter(q => q.type === mode);
+      steps.push({ title: `Board ${e.line}, ${dirLabel} platform at ${e.from}.`, line: e.line, dirLabel, from: e.from, to: e.stop, stops: 1, details: [`Ride 1 stop(s) to ${e.stop}.`], stations: [e.stop] });
     }
-
-    currentQuestionIdx = 0;
-    score = 0;
-
-    document.getElementById("start-screen").style.display = "none";
-    document.getElementById("summary-screen").style.display = "none";
-    document.getElementById("quiz-screen").style.display = "block";
-
-    showQuestion();
+  }
+  return steps.map(s => ({ title: s.title, details: s.details, stations: s.stations || [] }));
 }
 
-function showQuestion() {
-    const q = activeQuizData[currentQuestionIdx];
-    
-    document.getElementById("question-number").innerText = `Question ${currentQuestionIdx + 1} of ${activeQuizData.length}`;
-    document.getElementById("score-counter").innerText = `Score: ${score} / ${currentQuestionIdx}`;
-    document.getElementById("progress-bar").style.width = `${((currentQuestionIdx) / activeQuizData.length) * 100}%`;
-    
-    document.getElementById("question-type").innerText = `${q.topic} • ${getQuestionTypeName(q.type)}`;
-    document.getElementById("question-text").innerText = q.question;
-    
-    const answerArea = document.getElementById("answer-area");
-    answerArea.innerHTML = "";
-    
-    const feedbackEl = document.getElementById("feedback");
-    feedbackEl.className = "feedback";
-    feedbackEl.style.display = "none";
-    feedbackEl.innerText = "";
-
-    document.getElementById("btn-submit").style.display = "inline-block";
-    document.getElementById("btn-submit").disabled = false;
-    document.getElementById("btn-next").style.display = "none";
-
-    if (q.type === "mc" || q.type === "tf") {
-        const optionsContainer = document.createElement("div");
-        optionsContainer.className = "options-container";
-        
-        q.options.forEach((opt, idx) => {
-            const btn = document.createElement("button");
-            btn.className = "btn-option";
-            btn.innerText = opt;
-            btn.onclick = () => selectOption(idx);
-            optionsContainer.appendChild(btn);
-        });
-        answerArea.appendChild(optionsContainer);
-    } else if (q.type === "ident") {
-        const input = document.createElement("input");
-        input.type = "text";
-        input.id = "ident-input";
-        input.placeholder = "Type your answer here...";
-        input.onkeyup = (e) => { if (e.key === "Enter") submitAnswer(); };
-        answerArea.appendChild(input);
-    } else if (q.type === "match") {
-        const grid = document.createElement("div");
-        grid.className = "matching-grid";
-
-        const targets = q.pairs.map(p => p.target);
-        const shuffledTargets = [...targets].sort(() => Math.random() - 0.5);
-
-        q.pairs.forEach((pair, idx) => {
-            const itemLabel = document.createElement("div");
-            itemLabel.innerText = pair.item;
-            itemLabel.style.fontWeight = "bold";
-
-            const select = document.createElement("select");
-            select.id = `match-select-${idx}`;
-            
-            const defaultOpt = document.createElement("option");
-            defaultOpt.value = "";
-            defaultOpt.innerText = "-- Select Match --";
-            select.appendChild(defaultOpt);
-
-            shuffledTargets.forEach(t => {
-                const opt = document.createElement("option");
-                opt.value = t;
-                opt.innerText = t;
-                select.appendChild(opt);
-            });
-
-            grid.appendChild(itemLabel);
-            grid.appendChild(select);
-        });
-        answerArea.appendChild(grid);
-    }
+function walkStep(title, details) {
+  return { title, details, stations: [] };
 }
 
-function getQuestionTypeName(type) {
-    switch(type) {
-        case "mc": return "Multiple Choice";
-        case "tf": return "Modified True / False";
-        case "ident": return "Identification";
-        case "match": return "Matching Type";
-        default: return "Question";
+function renderSteps(headerHtml, steps) {
+  let html = headerHtml;
+  steps.forEach((s, i) => {
+    html += `<div class="step"><strong>Step ${i + 1}: ${esc(s.title)}</strong>`;
+    for (const d of s.details) html += `<br>${esc(d)}`;
+    if (s.stations && s.stations.length) {
+      html += `<br>Stations in order:<ol>${s.stations.map(x => `<li>${esc(x)}</li>`).join("")}</ol>`;
     }
+    html += `</div>`;
+  });
+  html += `<div class="step">Type restart to plan another trip.</div>`;
+  return html;
 }
 
-let selectedOptionIdx = null;
+function pitxToAyala(mode) {
+  if (mode === "Walking") return null;
+  const walkToBuendia = walkStep("Walk to MRT-3 Buendia.", [
+    "Exit LRT-1 at Gil Puyat and walk along Taft Avenue to MRT-3 Buendia station.",
+    "Follow the signs and ask station staff if you are unsure."
+  ]);
+  const walkToTriangle = walkStep("Walk to Ayala Triangle.", ["Exit at Ayala station and walk about 5 minutes to Ayala Triangle Gardens."]);
 
-function selectOption(idx) {
-    selectedOptionIdx = idx;
-    const buttons = document.querySelectorAll(".btn-option");
-    buttons.forEach((btn, i) => {
-        if (i === idx) {
-            btn.classList.add("selected");
-        } else {
-            btn.classList.remove("selected");
-        }
-    });
+  if (mode === "Grab or taxi") {
+    return [walkStep("Take a Grab or taxi from PITX to Ayala Triangle.", [
+      "Travel time changes a lot with traffic, so allow extra time.",
+      "Set your pickup point at the PITX terminal before booking."
+    ])];
+  }
+
+  const steps = [];
+  if (mode === "Train") {
+    steps.push(walkStep("Walk from PITX to Asia World station.", [
+      "Asia World station is linked to the third level of PITX.",
+      "Board LRT-1 there, heading toward Baclaran."
+    ]));
+    const leg = railSteps("Asia World", "LRT-1", "Gil Puyat", "LRT-1");
+    if (!leg) return null;
+    steps.push(...leg);
+  } else {
+    if (mode === "Tricycle") {
+      steps.push(walkStep("Use a tricycle only for the short trip to the jeepney or bus stop.", [
+        "Tricycles usually do not go this far.",
+        "Take it to the nearest jeepney or bus stop that goes to Baclaran."
+      ]));
+    }
+    steps.push(walkStep("Board a jeepney, bus, or UV Express at PITX bound for Baclaran.", [
+      "Confirm the route with the driver or terminal staff before boarding.",
+      "Get off at Baclaran and walk to the LRT-1 Baclaran station."
+    ]));
+    const leg1 = railSteps("Baclaran", "LRT-1", "Gil Puyat", "LRT-1");
+    if (!leg1) return null;
+    steps.push(...leg1);
+  }
+
+  steps.push(walkToBuendia);
+  const leg2 = railSteps("Buendia", "MRT-3", "Ayala", "MRT-3");
+  if (!leg2) return null;
+  steps.push(...leg2);
+  steps.push(walkToTriangle);
+  return steps;
 }
 
-function submitAnswer() {
-    const q = activeQuizData[currentQuestionIdx];
-    let isCorrect = false;
+function reset() {
+  state = "ask_origin";
+  origin = null;
+  chosenMode = null;
+  setTimeout(() => {
+    addMsg("Hi, where are you right now? You can type a station (for example Recto or Ayala) or a place like PITX.", "bot");
+  }, 300);
+}
 
-    if (q.type === "mc" || q.type === "tf") {
-        if (selectedOptionIdx === null) {
-            alert("Please select an option!");
-            return;
-        }
-        isCorrect = (selectedOptionIdx === q.answer);
+form.addEventListener("submit", e => {
+  e.preventDefault();
+  const value = input.value.trim();
+  if (!value) return;
+  addMsg(value, "user");
+  input.value = "";
 
-        const buttons = document.querySelectorAll(".btn-option");
-        buttons.forEach((btn, i) => {
-            btn.disabled = true;
-            if (i === q.answer) btn.classList.add("correct");
-            if (i === selectedOptionIdx && !isCorrect) btn.classList.add("incorrect");
-        });
-    } else if (q.type === "ident") {
-        const input = document.getElementById("ident-input");
-        const val = input.value.trim().toLowerCase();
-        if (!val) {
-            alert("Please enter an answer!");
-            return;
-        }
-        input.disabled = true;
-        const validAnswers = [q.answer.toLowerCase(), ...(q.altAnswers || []).map(a => a.toLowerCase())];
-        isCorrect = validAnswers.includes(val);
-    } else if (q.type === "match") {
-        let allSelected = true;
-        let matchCorrectCount = 0;
+  if (norm(value) === "restart") {
+    addMsg("Starting over.", "bot");
+    reset();
+    return;
+  }
 
-        q.pairs.forEach((pair, idx) => {
-            const select = document.getElementById(`match-select-${idx}`);
-            if (!select.value) allSelected = false;
-            if (select.value === pair.target) matchCorrectCount++;
-            select.disabled = true;
-        });
-
-        if (!allSelected) {
-            alert("Please complete all matching pairs!");
-            q.pairs.forEach((pair, idx) => {
-                document.getElementById(`match-select-${idx}`).disabled = false;
-            });
-            return;
-        }
-
-        isCorrect = (matchCorrectCount === q.pairs.length);
+  if (state === "ask_origin") {
+    const place = findPlace(value);
+    const rail = place ? null : findStation(value);
+    if (!place && !rail) {
+      addMsg("I couldn't find that location. Try a station name (for example Recto or Ayala) or a place like PITX. Where are you right now?", "bot");
+      return;
     }
-
-    if (isCorrect) score++;
-
-    const feedbackEl = document.getElementById("feedback");
-    feedbackEl.style.display = "block";
-    if (isCorrect) {
-        feedbackEl.className = "feedback correct";
-        feedbackEl.innerHTML = `<strong>Correct!</strong> ${q.explanation || ""}`;
+    if (place) {
+      origin = { type: "place", name: place.name, modes: place.modes };
+      addMsg(`You are at ${place.name}. How do you want to travel? Options: ${place.modes.join(", ")}. Reply with one.`, "bot");
     } else {
-        feedbackEl.className = "feedback incorrect";
-        let correctText = "";
-        if (q.type === "mc" || q.type === "tf") correctText = q.options[q.answer];
-        else if (q.type === "ident") correctText = q.answer;
-        else if (q.type === "match") correctText = "See matching pairs.";
-        
-        feedbackEl.innerHTML = `<strong>Incorrect.</strong> Correct Answer: <em>${correctText}</em>.<br>${q.explanation || ""}`;
+      origin = { type: "rail", station: rail.station, line: rail.line, modes: RAIL_MODES };
+      addMsg(`You are at ${rail.station} (${rail.line}). How do you want to travel? Options: ${RAIL_MODES.join(", ")}. Reply with one.`, "bot");
     }
+    state = "ask_mode";
+    return;
+  }
 
-    document.getElementById("btn-submit").style.display = "none";
-    document.getElementById("btn-next").style.display = "inline-block";
-    selectedOptionIdx = null;
-}
+  if (state === "ask_mode") {
+    const mode = matchMode(value, origin.modes);
+    if (!mode) {
+      addMsg(`Please choose one of these: ${origin.modes.join(", ")}.`, "bot");
+      return;
+    }
+    chosenMode = mode;
+    state = "ask_destination";
+    addMsg(`Got it, ${mode}. Where do you want to go?`, "bot");
+    return;
+  }
 
-function nextQuestion() {
-    currentQuestionIdx++;
-    if (currentQuestionIdx < activeQuizData.length) {
-        showQuestion();
+  if (state === "ask_destination") {
+    let dest = null;
+    const landmark = findLandmark(value);
+    if (landmark) {
+      dest = { name: landmark.name, line: landmark.line, station: landmark.station, walk: landmark.walk };
     } else {
-        showSummary();
+      const rail = findStation(value);
+      if (rail) dest = { name: rail.station, line: rail.line, station: rail.station, walk: null };
     }
-}
-
-function showSummary() {
-    document.getElementById("quiz-screen").style.display = "none";
-    document.getElementById("summary-screen").style.display = "block";
-    
-    document.getElementById("final-score").innerText = `${score} / ${activeQuizData.length}`;
-    
-    const percentage = (score / activeQuizData.length) * 100;
-    const feedback = document.getElementById("performance-feedback");
-
-    if (percentage >= 90) {
-        feedback.innerText = "Outstanding! You have mastered Chapters 1 through 8!";
-    } else if (percentage >= 75) {
-        feedback.innerText = "Great job! Strong understanding of sysadmin concepts. Review missed areas.";
-    } else if (percentage >= 60) {
-        feedback.innerText = "Fair effort. Review lecture decks on storage, networking, and security rules.";
-    } else {
-        feedback.innerText = "Needs improvement. Try running specific question type modes to build mastery.";
+    if (!dest) {
+      addMsg("I couldn't find that destination. Try a station name (for example Ayala or Recto) or Ayala Triangle. Where do you want to go?", "bot");
+      return;
     }
-}
 
-function exitToModeSelect() {
-    document.getElementById("quiz-screen").style.display = "none";
-    document.getElementById("summary-screen").style.display = "none";
-    document.getElementById("start-screen").style.display = "block";
-}
+    if (origin.type === "rail") {
+      if (dest.station === origin.station && dest.line === origin.line) {
+        addMsg("You are already at that station. Enter a different destination, or type restart to begin again.", "bot");
+        return;
+      }
+      const steps = railSteps(origin.station, origin.line, dest.station, dest.line);
+      if (!steps) {
+        addMsg(`I could not find a route from ${origin.station} to ${dest.name}. Type restart to try again.`, "bot");
+        return;
+      }
+      if (dest.walk) steps.push(walkStep("Walk to your destination.", [dest.walk]));
+      const note = chosenMode === "Train" ? "" : `Trains are usually the most predictable option here, so the steps below use the train.<br>`;
+      const header = `<strong>From ${esc(origin.station)} (${esc(origin.line)}) to ${esc(dest.name)} (${esc(dest.line)})</strong><br>Mode: ${esc(chosenMode)}.<br>${note}`;
+      addMsg(renderSteps(header, steps), "route");
+      state = "done";
+      return;
+    }
 
-function restartCurrentQuiz() {
-    startQuiz(selectedMode);
-}
+    if (origin.name === "PITX" && dest.name === "Ayala Triangle") {
+      const steps = pitxToAyala(chosenMode);
+      if (!steps) {
+        addMsg("Walking from PITX to Ayala Triangle is too far. Choose Grab or taxi, or a jeepney or bus instead. Type restart to plan another trip.", "bot");
+        return;
+      }
+      const header = `<strong>From PITX to Ayala Triangle</strong><br>Mode: ${esc(chosenMode)}.<br>`;
+      addMsg(renderSteps(header, steps), "route");
+      state = "done";
+      return;
+    }
+
+    addMsg(`I don't have a guide from ${origin.name} to ${dest.name} yet. Try Grab or taxi, or ask staff at ${origin.name} for the right jeepney or bus. Type restart to plan another trip.`, "bot");
+    state = "done";
+    return;
+  }
+
+  if (state === "done") {
+    addMsg("Type restart to plan another trip.", "bot");
+  }
+});
+
+reset();
 </script>
 </body>
 </html>
